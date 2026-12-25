@@ -1,0 +1,35 @@
+name: Build lk2nd (Moto G6)
+
+# Сборка загрузчика Cheip (lk2nd с lk/cheip-sd.patch) для Motorola Moto G6 (ali).
+# Ручной запуск: Actions -> Build lk2nd (Moto G6) -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lk2nd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build lk2nd msm8953 for moto g6
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gcc-arm-none-eabi device-tree-compiler
+          git clone --depth 1 https://github.com/msm8916-mainline/lk2nd lk2nd
+          cd lk2nd
+          # SD write commands for the web installer + WinUSB descriptors for WebUSB
+          git apply ../lk/cheip-sd.patch
+          make TOOLCHAIN_PREFIX=arm-none-eabi- lk2nd-msm8953 \
+               LK2ND_COMPATIBLE="motorola,ali" \
+               LK2ND_DTB_HINT="sdm450-motorola-ali" \
+               LK2ND_RAMOOPS_DEFAULT="1" \
+               CHEIP_FASTBOOT_WINDOW=6000 \
+               -j"$(nproc)"
+          mkdir -p ../lk2nd-out
+          cp build-lk2nd-msm8953/lk2nd.img ../lk2nd-out/lk2nd-ali.img
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lk2nd-ali
+          path: lk2nd-out/
