@@ -1,0 +1,19 @@
+{
+  "method": "fastboot",
+  "before": [
+    "Unlock the bootloader (Motorola unlock code)",
+    "Charge to at least 50%",
+    "Back up the stock boot partition (stock-boot.img) so Android can be restored",
+    "Back up your data: the userdata partition is erased"
+  ],
+  "flash": [
+    { "partition": "boot", "file": "motorola-ali-boot.img" },
+    { "partition": "userdata", "file": "motorola-ali.img" }
+  ],
+  "after": [
+    "motorola-ali-boot.img is lk2nd: flash it from the Motorola bootloader, then hold Volume Down after reboot to stay in lk2nd's fastboot",
+    "Flash userdata from lk2nd's own fastboot (it accepts the sparse image; MBM's fastboot flashes it too)",
+    "The phone boots Cheip OS from userdata (pmOS_boot + pmOS_root), lk2nd loads the kernel through extlinux",
+    "To go back: fastboot flash boot stock-boot.img from the Motorola bootloader and reformat userdata"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Motorola Moto G6",
+  "codename": "motorola-ali",
+  "arch": "aarch64",
+  "pmos_device": "qcom-msm8953",
+  "status": "port",
+  "maintainer": "danillknyazev15-pixel",
+  "works": [
+    "display",
+    "touch",
+    "usb",
+    "battery"
+  ],
+  "missing": [
+    "backlight",
+    "gpu",
+    "wifi",
+    "bluetooth",
+    "audio",
+    "modem",
+    "camera",
+    "sensors",
+    "rotation",
+    "charging",
+    "suspend"
+  ],
+  "install": "fastboot",
+  "notes": "SDM450 (Snapdragon 450, 8x Cortex-A53), 3 GB RAM, 32 GB eMMC, 1080x2160 IPS (DSI-1, driver msm_dpu/MDP5, fb msmdrmfb), FocalTech ft5x06 touchscreen, Adreno 506 (kernel-side /dev/dri/renderD128 is there, Mesa userspace comes with the shell image). Keys: gpio-keys, pm8941_pwrkey, pm8941_resin. Battery: qcom-battery reports capacity and status (99% seen), charging path smbchg loads but was only seen at full. USB gadget is CDC NCM (usb0, phone 172.16.42.1, ssh user; the image has no adbd). wlan0 registers but Wi-Fi was never brought up. Kernel linux-postmarketos-qcom-msm8953 with no device patches yet; boot chain is lk2nd in the boot partition (built by .github/workflows/lk2nd-ali.yml) plus the Cheip OS image (MBR with pmOS_boot + pmOS_root) on userdata. The first test image booted a console only (no shell, no Mesa); the Port images build is what adds Cheip OS."
+}
