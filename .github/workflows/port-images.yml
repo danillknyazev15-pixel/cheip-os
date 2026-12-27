@@ -178,7 +178,11 @@ jobs:
               pmbootstrap -y install --zap --password "$PMOS_PASSWORD" $ADD || { tail -n 150 "$WORK/log.txt"; exit 1; }
               EXP=$(mktemp -d)
               pmbootstrap export "$EXP"
-              cp -L "$EXP/boot.img" "out/boot.img"
+              # lk2nd devices have no boot.img from export (the kernel is
+              # inside the rootfs image): their build.sh writes lk2nd to
+              # out/boot.img, export only replaces it when it makes one
+              if [ -e "$EXP/boot.img" ]; then cp -L "$EXP/boot.img" "out/boot.img"; fi
+              [ -e "out/boot.img" ] || { echo "::error::no boot.img for $DEV"; exit 1; }
               cp -L "$EXP/$PMDEV.img" "out/$DEV.img"
               ;;
           esac
